@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MaxBro Shorts — 5 готовых роликов</title>
+  <style>
+    :root {
+      --bg: #070a10;
+      --card: #0f1522;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top center, #111b2e 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      background: rgba(15, 21, 34, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.15;
+      font-weight: 900;
+    }
+    .lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .batch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #051109;
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .btn-dl {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-dl:hover { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.55); }
+    .btn-copy {
+      margin-top: 10px;
+      width: 100%;
+      min-height: 40px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-color: var(--border);
+      font-size: 14px;
+    }
+    .seq-status {
+      font-size: 14px;
+      color: var(--accent-2);
+      min-height: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.38);
+    }
+    .badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-num {
+      font-size: 13px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      line-height: 1.28;
+      font-weight: 800;
+    }
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .player-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #05070c;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #05070c;
+    }
+    details.meta-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    details.meta-box summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      list-style: none;
+    }
+    details.meta-box summary::-webkit-details-marker { display: none; }
+    .meta-body pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      margin: 10px 0 0;
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 16px 12px 48px; }
+      header { padding: 18px; }
+      .batch-bar .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">MaxBro Shorts · 1080×1920 · 30 fps</div>
+      <h1>Готовые ролики Shorts (все 5 штук)</h1>
+      <p class="lead">Можно посмотреть каждый ролик прямо здесь (включая iPhone/Android), скачать одним ZIP-архивом или загрузить файлы по очереди.</p>
+      <div class="batch-bar">
+        <a class="btn btn-primary" href="https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/maxbro_shorts_all_5.zip" download="maxbro_shorts_all_5.zip">Скачать все сразу (ZIP · 89.5 MB)</a>
+        <button type="button" class="btn btn-secondary" onclick="downloadSequentially()">Скачать по очереди (5 видео)</button>
+        <span id="seq-status" class="seq-status" aria-live="polite"></span>
+      </div>
+    </header>
+    <main class="grid">
+      
+      <article class="card">
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge-num">#01</span>
+            <span class="badge-meta">30.2s · 14.2 MB · 1080×1920</span>
+          </div>
+          <h2>Как ловить развороты по DeMarker ЗАРАНЕЕ</h2>
+          <p class="sub">Разбор паттерна разворота EUR/AUD + зеркальный вход</p>
+        </div>
+        <div class="player-wrap">
+          <video controls playsinline webkit-playsinline preload="metadata" poster="posters/01.jpg" src="videos/01_demarker_reversals_short.mp4"></video>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-dl" href="https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/01_demarker_reversals_short.mp4" download="01_demarker_reversals_short.mp4">Скачать MP4 (14.2 MB)</a>
+        </div>
+        <details class="meta-box">
+          <summary>Заголовок, описание и коммент для YouTube Shorts</summary>
+          <div class="meta-body">
+            <pre>Заголовок: Как ловить развороты по DeMarker ЗАРАНЕЕ
+
+Описание:
+Наглядный разбор рабочего паттерна разворота на живом графике EUR/AUD: как выход DeMarker в зоны перекупленности и перепроданности заранее предупреждает о падении или росте цены.
+Полный разбор стратегии скальпинга на M15 смотри в основном видео на канале!
+#трейдинг #скальпинг #demarker #теханализ #shorts
+
+Закреплённый комментарий:
+Сохраняй схему разворота и залетай в Telegram (ссылка в описании основного видео) — каждый день разбираем такие же точки входа на реальных графиках!</pre>
+            <button type="button" class="btn btn-copy" onclick="copyMeta(this)">Скопировать всё</button>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card">
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge-num">#02</span>
+            <span class="badge-meta">27.1s · 33.5 MB · 1080×1920</span>
+          </div>
+          <h2>3 жёстких урока Сороса, которые должен знать трейдер</h2>
+          <p class="sub">Досье Сороса, Лондон 1992 ($10B) и 3 главных принципа</p>
+        </div>
+        <div class="player-wrap">
+          <video controls playsinline webkit-playsinline preload="metadata" poster="posters/02.jpg" src="videos/02_soros_3_lessons_short.mp4"></video>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-dl" href="https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/02_soros_3_lessons_short.mp4" download="02_soros_3_lessons_short.mp4">Скачать MP4 (33.5 MB)</a>
+        </div>
+        <details class="meta-box">
+          <summary>Заголовок, описание и коммент для YouTube Shorts</summary>
+          <div class="meta-body">
+            <pre>Заголовок: 3 жёстких урока Сороса, которые должен знать трейдер
+
+Описание:
+Торговать факты, а не надежду. Действовать без промедления. Искать максимальный хаос, который рынок не может скрыть. 3 принципа легендарной сделки Джорджа Сороса.
+#трейдинг #психологиятрейдинга #сорос #forex #shorts
+
+Закреплённый комментарий:
+Какой из трёх уроков чаще всего нарушают новички? Напиши цифру (1, 2 или 3) в комментариях!</pre>
+            <button type="button" class="btn btn-copy" onclick="copyMeta(this)">Скопировать всё</button>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card">
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge-num">#03</span>
+            <span class="badge-meta">23.9s · 10.2 MB · 1080×1920</span>
+          </div>
+          <h2>Сделка AUD/CHF (+92% → +$384): все козыри на столе</h2>
+          <p class="sub">Открытая сделка + UI-лупа BUY $200 + чистый профит +$384</p>
+        </div>
+        <div class="player-wrap">
+          <video controls playsinline webkit-playsinline preload="metadata" poster="posters/03.jpg" src="videos/03_audchf_live_trade_384_short.mp4"></video>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-dl" href="https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/03_audchf_live_trade_384_short.mp4" download="03_audchf_live_trade_384_short.mp4">Скачать MP4 (10.2 MB)</a>
+        </div>
+        <details class="meta-box">
+          <summary>Заголовок, описание и коммент для YouTube Shorts</summary>
+          <div class="meta-body">
+            <pre>Заголовок: Сделка AUD/CHF (+92% → +$384): все козыри на столе
+
+Описание:
+Разбор живой сделки по AUD/CHF: выход DeMarker из зоны перепроданности + чёткий пробой фрактала = уверенный вход и закрытие в плюс +$384 с доходностью +92%!
+#трейдинг #разборсделки #скальпинг #audchf #shorts
+
+Закреплённый комментарий:
+Забирай больше живых сделок и торговых сессий в нашем Telegram-канале — ссылка в описании к полному выпуску!</pre>
+            <button type="button" class="btn btn-copy" onclick="copyMeta(this)">Скопировать всё</button>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card">
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge-num">#04</span>
+            <span class="badge-meta">41.8s · 19.6 MB · 1080×1920</span>
+          </div>
+          <h2>Лучшая связка M15: DeMarker + Фракталы → +$576</h2>
+          <p class="sub">Двойной motion UI-луп настройки + пробой уровня + +$576</p>
+        </div>
+        <div class="player-wrap">
+          <video controls playsinline webkit-playsinline preload="metadata" poster="posters/04.jpg" src="videos/04_scalping_m15_demarker_fractals_short.mp4"></video>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-dl" href="https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/04_scalping_m15_demarker_fractals_short.mp4" download="04_scalping_m15_demarker_fractals_short.mp4">Скачать MP4 (19.6 MB)</a>
+        </div>
+        <details class="meta-box">
+          <summary>Заголовок, описание и коммент для YouTube Shorts</summary>
+          <div class="meta-body">
+            <pre>Заголовок: Лучшая связка M15: DeMarker + Фракталы → +$576
+
+Описание:
+Пошаговая настройка стратегии для дневного скальпинга на 15-минутном таймфрейме и реальный результат на балансе (+$576 / +92%):
+1) DeMarker — находим перекупленность и перепроданность.
+2) Фракталы — чертим сигнальные уровни и входим на пробое.
+#скальпинг #трейдингдляновичков #demarker #фракталы #shorts
+
+Закреплённый комментарий:
+Полный разбор стратегии на 15 минут с живыми сделками уже на канале! Напиши в комментариях, тестируешь ли ты связку на демо или уже на реале?</pre>
+            <button type="button" class="btn btn-copy" onclick="copyMeta(this)">Скопировать всё</button>
+          </div>
+        </details>
+      </article>
+    
+      <article class="card">
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge-num">#05</span>
+            <span class="badge-meta">27.8s · 12.1 MB · 1080×1920</span>
+          </div>
+          <h2>Сделка GBP/CHF с шансом 90% → профит +$372</h2>
+          <p class="sub">Тройной сигнал + молот + чистый профит +$372 без пауз</p>
+        </div>
+        <div class="player-wrap">
+          <video controls playsinline webkit-playsinline preload="metadata" poster="posters/05.jpg" src="videos/05_gbpchf_live_trade_90pct_short.mp4"></video>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-dl" href="https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/05_gbpchf_live_trade_90pct_short.mp4" download="05_gbpchf_live_trade_90pct_short.mp4">Скачать MP4 (12.1 MB)</a>
+        </div>
+        <details class="meta-box">
+          <summary>Заголовок, описание и коммент для YouTube Shorts</summary>
+          <div class="meta-body">
+            <pre>Заголовок: Сделка GBP/CHF с шансом 90% → профит +$372
+
+Описание:
+Три сигнала сошлись в одной точке: выход DeMarker из перепроданности + пробой уровня фрактала + свечной паттерн «молот». Живой разбор сделки в лонг по GBP/CHF и закрытие первой сделки в плюс +$372!
+#трейдинг #разборсделки #скальпинг #gbpchf #shorts
+
+Закреплённый комментарий:
+Хочешь разбираться в рынке так же чётко и забирать сделки со мной? Ссылка на Telegram-канал в описании основного видео!</pre>
+            <button type="button" class="btn btn-copy" onclick="copyMeta(this)">Скопировать всё</button>
+          </div>
+        </details>
+      </article>
+    
+    </main>
+  </div>
+  <script>
+    const FILES = [{"name": "01_demarker_reversals_short.mp4", "url": "https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/01_demarker_reversals_short.mp4"}, {"name": "02_soros_3_lessons_short.mp4", "url": "https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/02_soros_3_lessons_short.mp4"}, {"name": "03_audchf_live_trade_384_short.mp4", "url": "https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/03_audchf_live_trade_384_short.mp4"}, {"name": "04_scalping_m15_demarker_fractals_short.mp4", "url": "https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/04_scalping_m15_demarker_fractals_short.mp4"}, {"name": "05_gbpchf_live_trade_90pct_short.mp4", "url": "https://github.com/wco1/maxbro-shorts-preview/releases/download/v1/05_gbpchf_live_trade_90pct_short.mp4"}];
+    function downloadSequentially() {
+      const st = document.getElementById("seq-status");
+      let i = 0;
+      function next() {
+        if (i >= FILES.length) {
+          st.textContent = "Все 5 загрузок запущены! (На телефоне при блокировке используйте кнопку ZIP)";
+          return;
+        }
+        const item = FILES[i];
+        st.textContent = "Запускаю загрузку " + (i + 1) + "/5: " + item.name;
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.download = item.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        i += 1;
+        setTimeout(next, 900);
+      }
+      next();
+    }
+    async function copyMeta(btn) {
+      const txt = btn.previousElementSibling.textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const orig = btn.textContent;
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => btn.textContent = orig, 1600);
+      } catch (e) {
+        btn.textContent = "Выделите текст вручную";
+      }
+    }
+  </script>
+</body>
+</html>
